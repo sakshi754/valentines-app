@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mohit ❤️ From Sakshi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            background: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            margin-bottom: 30px;
+        }
+
+        .question label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .option {
+            position: relative;
+        }
+
+        .option input[type="checkbox"],
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .option label {
+            display: block;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .option input:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .option label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.5);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .result-tag {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .rating {
+            color: #f5576c;
+        }
+
+        .platform {
+            color: #667eea;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1.05); }
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: #6c757d;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Happy Valentine's Day, Mohit! <span class="heart">❤️</span></h1>
+            <p>With love from Sakshi 💝</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('movies')">🎬 Movies</button>
+            <button class="tab" onclick="switchTab('restaurants')">🍽️ Restaurants</button>
+        </div>
+
+        <div class="content">
+            <!-- Movies Section -->
+            <div id="movies-section" class="section active">
+                <div id="movies-form">
+                    <div class="question">
+                        <label>What's your mood today?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="checkbox" id="mood-happy" value="happy">
+                                <label for="mood-happy">😊 Happy</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="mood-excited" value="excited">
+                                <label for="mood-excited">🤩 Excited</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="mood-relaxed" value="relaxed">
+                                <label for="mood-relaxed">😌 Relaxed</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="mood-thoughtful" value="thoughtful">
+                                <label for="mood-thoughtful">🤔 Thoughtful</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="mood-adventurous" value="adventurous">
+                                <label for="mood-adventurous">🚀 Adventurous</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="mood-romantic" value="romantic">
+                                <label for="mood-romantic">💕 Romantic</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>Which language?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="lang-english" name="language" value="english">
+                                <label for="lang-english">English</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="lang-hindi" name="language" value="hindi">
+                                <label for="lang-hindi">Hindi</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="lang-any" name="language" value="any">
+                                <label for="lang-any">Any</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>What type of movie?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="checkbox" id="type-action" value="action">
+                                <label for="type-action">💥 Action</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-comedy" value="comedy">
+                                <label for="type-comedy">😂 Comedy</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-drama" value="drama">
+                                <label for="type-drama">🎭 Drama</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-thriller" value="thriller">
+                                <label for="type-thriller">😱 Thriller</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-scifi" value="sci-fi">
+                                <label for="type-scifi">🚀 Sci-Fi</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-romance" value="romance">
+                                <label for="type-romance">💖 Romance</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-horror" value="horror">
+                                <label for="type-horror">👻 Horror</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="type-documentary" value="documentary">
+                                <label for="type-documentary">📚 Documentary</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="getMovieRecommendations()">
+                            Get My Picks! 🎬
+                        </button>
+                        <button class="btn btn-secondary" onclick="surpriseMe('movies')">
+                            Surprise Me! ✨
+                        </button>
+                    </div>
+                </div>
+
+                <div id="movies-loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Finding perfect movies for you...</p>
+                </div>
+
+                <div id="movies-results" class="results"></div>
+            </div>
+
+            <!-- Restaurants Section -->
+            <div id="restaurants-section" class="section">
+                <div id="restaurants-form">
+                    <div class="question">
+                        <label>Where are you?</label>
+                        <input type="text" id="location" placeholder="Enter your location" value="Stamford, CT">
+                    </div>
+
+                    <div class="question">
+                        <label>What type of cuisine?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-indian" value="indian">
+                                <label for="cuisine-indian">🍛 Indian</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-italian" value="italian">
+                                <label for="cuisine-italian">🍝 Italian</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-american" value="american">
+                                <label for="cuisine-american">🍔 American</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-chinese" value="chinese">
+                                <label for="cuisine-chinese">🥡 Chinese</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-japanese" value="japanese">
+                                <label for="cuisine-japanese">🍣 Japanese</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" id="cuisine-mexican" value="mexican">
+                                <label for="cuisine-mexican">🌮 Mexican</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>What's the vibe?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="vibe-casual" name="vibe" value="casual">
+                                <label for="vibe-casual">Casual</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="vibe-romantic" name="vibe" value="romantic">
+                                <label for="vibe-romantic">Romantic</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="vibe-fancy" name="vibe" value="fancy">
+                                <label for="vibe-fancy">Fancy</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <label>Budget per person?</label>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" id="budget-low" name="budget" value="$">
+                                <label for="budget-low">$ (Under $20)</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="budget-mid" name="budget" value="$$">
+                                <label for="budget-mid">$$ ($20-$50)</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" id="budget-high" name="budget" value="$$$">
+                                <label for="budget-high">$$$ ($50+)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="getRestaurantRecommendations()">
+                            Find Restaurants! 🍽️
+                        </button>
+                        <button class="btn btn-secondary" onclick="surpriseMe('restaurants')">
+                            Surprise Me! ✨
+                        </button>
+                    </div>
+                </div>
+
+                <div id="restaurants-loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Finding perfect restaurants for you...</p>
+                </div>
+
+                <div id="restaurants-results" class="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Movie database
+        const movieDatabase = {
+            action: [
+                {title: "Mad Max: Fury Road", rating: "8.1", platform: "Netflix", desc: "A woman rebels against a tyrannical ruler in post-apocalyptic Australia."},
+                {title: "John Wick", rating: "7.4", platform: "Prime Video", desc: "An ex-hitman comes out of retirement to track down the gangsters."},
+                {title: "The Dark Knight", rating: "9.0", platform: "Netflix", desc: "Batman must accept one of the greatest psychological tests."},
+                {title: "Mission Impossible", rating: "7.1", platform: "Prime Video", desc: "An agent is framed for a mission gone wrong."},
+                {title: "Extraction", rating: "6.7", platform: "Netflix", desc: "A black-market mercenary has nothing to lose."}
+            ],
+            comedy: [
+                {title: "The Grand Budapest Hotel", rating: "8.1", platform: "Prime Video", desc: "A famous European hotel concierge and a lobby boy adventure."},
+                {title: "Superbad", rating: "7.6", platform: "Netflix", desc: "Two co-dependent high school seniors are forced to deal with separation."},
+                {title: "The Hangover", rating: "7.7", platform: "Netflix", desc: "Three buddies wake up from a bachelor party in Las Vegas."},
+                {title: "Dumb and Dumber", rating: "7.3", platform: "Prime Video", desc: "Two friends embark on a cross-country trip."},
+                {title: "Zombieland", rating: "7.6", platform: "Netflix", desc: "A shy student tries to reach his family in zombie-filled America."}
+            ],
+            drama: [
+                {title: "The Shawshank Redemption", rating: "9.3", platform: "Netflix", desc: "Two imprisoned men bond over years, finding redemption."},
+                {title: "Forrest Gump", rating: "8.8", platform: "Prime Video", desc: "The presidencies of Kennedy and Johnson unfold through perspective."},
+                {title: "Good Will Hunting", rating: "8.3", platform: "Netflix", desc: "A janitor discovers his genius for mathematics."},
+                {title: "The Pursuit of Happyness", rating: "8.0", platform: "Prime Video", desc: "A struggling salesman takes custody of his son."},
+                {title: "A Beautiful Mind", rating: "8.2", platform: "Netflix", desc: "A mathematical genius struggles with schizophrenia."}
+            ],
+            thriller: [
+                {title: "Se7en", rating: "8.6", platform: "Netflix", desc: "Two detectives hunt a serial killer using seven deadly sins."},
+                {title: "Gone Girl", rating: "8.1", platform: "Prime Video", desc: "A woman disappears on her fifth wedding anniversary."},
+                {title: "Shutter Island", rating: "8.2", platform: "Netflix", desc: "A detective investigates a hospital for the criminally insane."},
+                {title: "Prisoners", rating: "8.1", platform: "Prime Video", desc: "A father takes matters into his own hands after his daughter vanishes."},
+                {title: "The Silence of the Lambs", rating: "8.6", platform: "Netflix", desc: "A young FBI cadet seeks help from a cannibalistic killer."}
+            ],
+            "sci-fi": [
+                {title: "Inception", rating: "8.8", platform: "Netflix", desc: "A thief steals corporate secrets through dream-sharing technology."},
+                {title: "The Matrix", rating: "8.7", platform: "Prime Video", desc: "A hacker discovers reality is a simulated construct."},
+                {title: "Interstellar", rating: "8.6", platform: "Netflix", desc: "A team of explorers travel through a wormhole in space."},
+                {title: "Blade Runner 2049", rating: "8.0", platform: "Prime Video", desc: "A young blade runner unearths a secret that could plunge society into chaos."},
+                {title: "Arrival", rating: "7.9", platform: "Netflix", desc: "A linguist works with the military to communicate with aliens."}
+            ],
+            romance: [
+                {title: "The Notebook", rating: "7.8", platform: "Netflix", desc: "A poor yet passionate young man falls in love with a rich young woman."},
+                {title: "Pride and Prejudice", rating: "7.8", platform: "Prime Video", desc: "Sparks fly when spirited Elizabeth Bennet meets proud Mr. Darcy."},
+                {title: "La La Land", rating: "8.0", platform: "Netflix", desc: "A jazz pianist falls for an aspiring actress in Los Angeles."},
+                {title: "Crazy, Stupid, Love", rating: "7.4", platform: "Prime Video", desc: "A middle-aged husband's life changes after his wife asks for a divorce."},
+                {title: "About Time", rating: "7.8", platform: "Netflix", desc: "A young man discovers he can travel in time."}
+            ],
+            horror: [
+                {title: "A Quiet Place", rating: "7.5", platform: "Prime Video", desc: "A family must live in silence to avoid mysterious creatures."},
+                {title: "The Conjuring", rating: "7.5", platform: "Netflix", desc: "Paranormal investigators work to help a family terrorized by a dark presence."},
+                {title: "Get Out", rating: "7.7", platform: "Prime Video", desc: "A young man uncovers shocking secrets when he meets his girlfriend's parents."},
+                {title: "Hereditary", rating: "7.3", platform: "Prime Video", desc: "A family is haunted after the death of their secretive grandmother."},
+                {title: "The Sixth Sense", rating: "8.1", platform: "Netflix", desc: "A boy who communicates with spirits seeks help from a child psychologist."}
+            ],
+            documentary: [
+                {title: "13th", rating: "8.2", platform: "Netflix", desc: "An exploration of racial inequality in the US prison system."},
+                {title: "The Social Dilemma", rating: "7.6", platform: "Netflix", desc: "Tech experts sound the alarm on social media impact."},
+                {title: "Free Solo", rating: "8.1", platform: "Prime Video", desc: "A climber attempts to free solo climb El Capitan."},
+                {title: "My Octopus Teacher", rating: "8.1", platform: "Netflix", desc: "A filmmaker forges an unusual friendship with an octopus."},
+                {title: "Planet Earth", rating: "9.4", platform: "Netflix", desc: "A groundbreaking series exploring Earth's natural wonders."}
+            ],
+            hindi: [
+                {title: "3 Idiots", rating: "8.4", platform: "Prime Video", desc: "Three friends embark on a quest to find their lost friend."},
+                {title: "Dangal", rating: "8.3", platform: "Netflix", desc: "A former wrestler trains his daughters for the Commonwealth Games."},
+                {title: "Zindagi Na Milegi Dobara", rating: "8.2", platform: "Prime Video", desc: "Three friends on a bachelor trip discover life-changing truths."},
+                {title: "Taare Zameen Par", rating: "8.4", platform: "Netflix", desc: "A teacher helps a dyslexic child discover his artistic potential."},
+                {title: "Andhadhun", rating: "8.2", platform: "Prime Video", desc: "A blind pianist becomes embroiled in a murder mystery."}
+            ]
+        };
+
+        // Restaurant database (Stamford, CT focused)
+        const restaurantDatabase = {
+            indian: [
+                {name: "Kosa Indian Grill", dish: "Butter Chicken", cost: "$25", desc: "Contemporary Indian with vibrant flavors and modern presentation."},
+                {name: "Curry House", dish: "Chicken Tikka Masala", cost: "$18", desc: "Traditional Indian cuisine with authentic spices."}
+            ],
+            italian: [
+                {name: "Napa & Co", dish: "Homemade Pasta", cost: "$35", desc: "Farm-to-table Italian with seasonal ingredients."},
+                {name: "Capriccio Cafe", dish: "Osso Buco", cost: "$42", desc: "Upscale Italian dining with classic preparations."},
+                {name: "Villa Italia", dish: "Veal Parmigiana", cost: "$28", desc: "Family-style Italian with generous portions."}
+            ],
+            american: [
+                {name: "The Capital Grille", dish: "Dry-Aged Steak", cost: "$65", desc: "Upscale steakhouse with refined atmosphere."},
+                {name: "Bobby Q's BBQ", dish: "Slow-Smoked Brisket", cost: "$22", desc: "Texas-style BBQ with finger-licking goodness."},
+                {name: "Tigin Irish Pub", dish: "Shepherd's Pie", cost: "$18", desc: "Lively pub with hearty comfort food."}
+            ],
+            chinese: [
+                {name: "Kujaku Ramen Bar", dish: "Tonkotsu Ramen", cost: "$16", desc: "Modern Asian fusion with incredible ramen bowls."},
+                {name: "Lucky's Traditional", dish: "General Tso's Chicken", cost: "$15", desc: "Classic Chinese-American favorites done right."}
+            ],
+            japanese: [
+                {name: "Kashi Stamford", dish: "Omakase Sushi", cost: "$85", desc: "Premium sushi experience with chef's selection."},
+                {name: "Feng Asian Bistro", dish: "Dragon Roll", cost: "$24", desc: "Contemporary Japanese with creative rolls."}
+            ],
+            mexican: [
+                {name: "Bartaco", dish: "Fish Tacos", cost: "$18", desc: "Beach-inspired tacos and cocktails with vibrant atmosphere."},
+                {name: "Taco Tico", dish: "Carne Asada", cost: "$14", desc: "Authentic Mexican street food with bold flavors."}
+            ]
+        };
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${tab}-section`).classList.add('active');
+            document.getElementById(`${tab}-results`).classList.remove('active');
+            document.getElementById(`${tab}-form`).style.display = 'block';
+        }
+
+        function getMovieRecommendations() {
+            const moods = Array.from(document.querySelectorAll('input[id^="mood-"]:checked')).map(el => el.value);
+            const language = document.querySelector('input[name="language"]:checked')?.value;
+            const types = Array.from(document.querySelectorAll('input[id^="type-"]:checked')).map(el => el.value);
+
+            if (moods.length === 0 || !language || types.length === 0) {
+                alert('Please select at least one option for each question! 😊');
+                return;
+            }
+
+            showLoading('movies');
+
+            setTimeout(() => {
+                const recommendations = [];
+                
+                // Add Hindi movies if Hindi or Any selected
+                if (language === 'hindi' || language === 'any') {
+                    recommendations.push(...movieDatabase.hindi.slice(0, 3));
+                }
+                
+                // Add movies from selected genres
+                types.forEach(type => {
+                    if (movieDatabase[type]) {
+                        recommendations.push(...movieDatabase[type].slice(0, 3));
+                    }
+                });
+
+                // Shuffle and limit to 10
+                const shuffled = recommendations.sort(() => 0.5 - Math.random());
+                const final = shuffled.slice(0, 10);
+
+                displayMovieResults(final);
+            }, 1500);
+        }
+
+        function getRestaurantRecommendations() {
+            const location = document.getElementById('location').value;
+            const cuisines = Array.from(document.querySelectorAll('input[id^="cuisine-"]:checked')).map(el => el.value);
+            const vibe = document.querySelector('input[name="vibe"]:checked')?.value;
+            const budget = document.querySelector('input[name="budget"]:checked')?.value;
+
+            if (!location || cuisines.length === 0 || !vibe || !budget) {
+                alert('Please answer all questions! 😊');
+                return;
+            }
+
+            showLoading('restaurants');
+
+            setTimeout(() => {
+                const recommendations = [];
+                
+                cuisines.forEach(cuisine => {
+                    if (restaurantDatabase[cuisine]) {
+                        recommendations.push(...restaurantDatabase[cuisine]);
+                    }
+                });
+
+                // Filter by budget and vibe (simplified)
+                let filtered = recommendations;
+                if (budget === '$') {
+                    filtered = recommendations.filter(r => parseInt(r.cost.replace(/\D/g, '')) < 20);
+                } else if (budget === '$$') {
+                    filtered = recommendations.filter(r => {
+                        const cost = parseInt(r.cost.replace(/\D/g, ''));
+                        return cost >= 20 && cost <= 50;
+                    });
+                } else {
+                    filtered = recommendations.filter(r => parseInt(r.cost.replace(/\D/g, '')) > 50);
+                }
+
+                // If not enough results, add more
+                if (filtered.length < 7) {
+                    filtered = recommendations;
+                }
+
+                const final = filtered.slice(0, 7);
+                displayRestaurantResults(final);
+            }, 1500);
+        }
+
+        function surpriseMe(type) {
+            if (type === 'movies') {
+                showLoading('movies');
+                
+                setTimeout(() => {
+                    const allMovies = [];
+                    Object.values(movieDatabase).forEach(genre => {
+                        allMovies.push(...genre);
+                    });
+                    
+                    const shuffled = allMovies.sort(() => 0.5 - Math.random());
+                    const final = shuffled.slice(0, 10);
+                    
+                    displayMovieResults(final);
+                }, 1500);
+            } else {
+                showLoading('restaurants');
+                
+                setTimeout(() => {
+                    const allRestaurants = [];
+                    Object.values(restaurantDatabase).forEach(cuisine => {
+                        allRestaurants.push(...cuisine);
+                    });
+                    
+                    const shuffled = allRestaurants.sort(() => 0.5 - Math.random());
+                    const final = shuffled.slice(0, 7);
+                    
+                    displayRestaurantResults(final);
+                }, 1500);
+            }
+        }
+
+        function displayMovieResults(movies) {
+            hideLoading('movies');
+            const resultsDiv = document.getElementById('movies-results');
+            
+            let html = '<h2 style="color: #667eea; margin-bottom: 25px;">🎬 Your Perfect Movie Picks!</h2>';
+            
+            movies.forEach((movie, index) => {
+                html += `
+                    <div class="result-card">
+                        <h3>${index + 1}. ${movie.title}</h3>
+                        <p>${movie.desc}</p>
+                        <div class="result-meta">
+                            <span class="result-tag rating">⭐ ${movie.rating}</span>
+                            <span class="result-tag platform">📺 ${movie.platform}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '<button class="btn back-btn" onclick="resetSection(\'movies\')">← Back to Search</button>';
+            
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('active');
+            document.getElementById('movies-form').style.display = 'none';
+        }
+
+        function displayRestaurantResults(restaurants) {
+            hideLoading('restaurants');
+            const resultsDiv = document.getElementById('restaurants-results');
+            
+            let html = '<h2 style="color: #667eea; margin-bottom: 25px;">🍽️ Your Perfect Restaurant Picks!</h2>';
+            
+            restaurants.forEach((restaurant, index) => {
+                html += `
+                    <div class="result-card">
+                        <h3>${index + 1}. ${restaurant.name}</h3>
+                        <p>${restaurant.desc}</p>
+                        <div class="result-meta">
+                            <span class="result-tag">🍴 ${restaurant.dish}</span>
+                            <span class="result-tag">💰 ${restaurant.cost}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '<button class="btn back-btn" onclick="resetSection(\'restaurants\')">← Back to Search</button>';
+            
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('active');
+            document.getElementById('restaurants-form').style.display = 'none';
+        }
+
+        function showLoading(type) {
+            document.getElementById(`${type}-loading`).classList.add('active');
+            document.getElementById(`${type}-form`).style.display = 'none';
+        }
+
+        function hideLoading(type) {
+            document.getElementById(`${type}-loading`).classList.remove('active');
+        }
+
+        function resetSection(type) {
+            document.getElementById(`${type}-results`).classList.remove('active');
+            document.getElementById(`${type}-form`).style.display = 'block';
+            document.querySelectorAll(`#${type}-section input[type="checkbox"]`).forEach(cb => cb.checked = false);
+            document.querySelectorAll(`#${type}-section input[type="radio"]`).forEach(rb => rb.checked = false);
+        }
+    </script>
+</body>
+</html>
